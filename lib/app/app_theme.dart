@@ -30,6 +30,29 @@ const appTimerSizeDuration = Duration(milliseconds: 320);
 const appTimerContentDuration = Duration(milliseconds: 160);
 const appTimerProgressDuration = Duration(milliseconds: 250);
 
+const appActivityTitleFontFamily = 'Nunito';
+const appActivityTitleLetterSpacing = 1.4;
+const appActivityTitleFontSize = 27.0;
+const appCompactActivityTitleFontSize = 23.0;
+
+TextStyle appActivityTitleTextStyle({
+  required bool hasCyrillic,
+  required bool compact,
+}) {
+  final weight = hasCyrillic ? FontWeight.w600 : FontWeight.w800;
+  final variation = hasCyrillic ? 600.0 : 800.0;
+  return TextStyle(
+    color: appInkColor,
+    fontFamily: appActivityTitleFontFamily,
+    fontSize: compact
+        ? appCompactActivityTitleFontSize
+        : appActivityTitleFontSize,
+    fontWeight: weight,
+    fontVariations: [FontVariation('wght', variation)],
+    letterSpacing: appActivityTitleLetterSpacing,
+  );
+}
+
 ThemeData buildAppTheme() {
   final colorScheme =
       ColorScheme.fromSeed(

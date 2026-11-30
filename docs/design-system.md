@@ -12,6 +12,12 @@ gold of the path.
   avoid repeating local colors, corner radii, and effects.
 - Use the theme text styles for headings and body copy. Reserve custom sizes for
   artwork compositions that need to adapt to the available screen size.
+- Use the Nunito variable font for activity names. The TenK Figma concept uses
+  Nunito for its activity title; use weight 600 for Cyrillic and weight 800 for
+  Latin, with the font family, weights, spacing, and compact sizes owned by
+  `appActivityTitleTextStyle` in `lib/app/app_theme.dart`. Let long names wrap
+  onto additional lines so the full user-provided name stays readable at narrow
+  widths and enlarged text sizes.
 - Keep `TENK`, activity names, and field labels on the foreground color chosen
   with the panel palette; do not leave their current green fixed when changing
   the panel tint.
@@ -71,6 +77,10 @@ gold of the path.
   transparency or increase contrast.
 
 References: [Human Interface Guidelines — Materials](https://developer.apple.com/design/human-interface-guidelines/materials) and [Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass).
+
+## Typography reference
+
+The activity title in the [TenK · Тихий остров · Концепция 01 Figma file](https://www.figma.com/design/FtXkyENQm1rissx0nLMm8L/TenK-%C2%B7-%D0%A2%D0%B8%D1%85%D0%B8%D0%B9-%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B2-%C2%B7-%D0%9A%D0%BE%D0%BD%D1%86%D0%B5%D0%BF%D1%86%D0%B8%D1%8F-01?node-id=5-564) identifies Nunito ExtraBold for the sample title. TenK uses the official Nunito variable font from Google Fonts, which includes Cyrillic glyphs and is distributed under the SIL Open Font License; the license is kept beside the font asset in `assets/fonts/nunito/OFL.txt`. Russian activity names use SemiBold (600) for legibility, while Latin names retain ExtraBold (800).
 
 ## Palette exploration
 

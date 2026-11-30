@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tenk/features/activities/domain/models/first_activity.dart';
 import 'package:tenk/features/timer/domain/controllers/daily_timer_controller.dart';
@@ -32,9 +33,16 @@ void main() {
     bool showTutorial = true,
     List<FirstActivity>? activities,
     DailyTimerController? timerController,
+    double textScale = 1.0,
   }) async {
     await tester.pumpWidget(
       MaterialApp(
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(
+            context,
+          ).copyWith(textScaler: TextScaler.linear(textScale)),
+          child: child!,
+        ),
         home: ActivitiesScreen(
           activities: activities ?? const [],
           activityName: activities == null ? 'Гитара' : null,
@@ -65,6 +73,64 @@ void main() {
 
     expect(find.byKey(PopulatedActivitiesView.tutorialKey), findsNothing);
     expect(find.byKey(PopulatedActivitiesView.startSessionKey), findsOneWidget);
+  });
+
+  testWidgets('Cyrillic activity title uses Nunito SemiBold', (tester) async {
+    await pumpActivities(
+      tester,
+      showTutorial: false,
+      activities: const [
+        FirstActivity(name: 'Гитара', iconId: 'instrument', id: 'guitar'),
+      ],
+    );
+
+    final title = tester.widget<Text>(find.byKey(const ValueKey('Гитара')));
+    expect(title.style?.fontFamily, 'Nunito');
+    expect(title.style?.fontWeight, FontWeight.w600);
+    expect(title.style?.fontVariations, const [FontVariation('wght', 600)]);
+  });
+
+  testWidgets('Latin activity title uses Nunito ExtraBold', (tester) async {
+    await pumpActivities(
+      tester,
+      showTutorial: false,
+      activities: const [
+        FirstActivity(name: 'Guitar', iconId: 'instrument', id: 'guitar'),
+      ],
+    );
+
+    final title = tester.widget<Text>(find.byKey(const ValueKey('Guitar')));
+    expect(title.style?.fontFamily, 'Nunito');
+    expect(title.style?.fontWeight, FontWeight.w800);
+    expect(title.style?.fontVariations, const [FontVariation('wght', 800)]);
+  });
+
+  testWidgets('Long activity titles wrap on a narrow screen with large text', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    const longName = 'Музыка и занятия на музыкальных инструментах каждый день';
+    await pumpActivities(
+      tester,
+      showTutorial: false,
+      textScale: 1.8,
+      activities: const [
+        FirstActivity(name: longName, iconId: 'instrument', id: 'long-title'),
+      ],
+    );
+
+    final titleFinder = find.byKey(const ValueKey(longName));
+    final title = tester.widget<Text>(titleFinder);
+    final paragraph = tester.renderObject<RenderParagraph>(titleFinder);
+    expect(title.maxLines, isNull);
+    expect(title.overflow, isNull);
+    expect(paragraph.size.height, greaterThan(60));
+    expect(paragraph.didExceedMaxLines, isFalse);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('Activities timer starts and stops in place', (tester) async {

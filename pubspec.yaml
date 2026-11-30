@@ -58,6 +58,11 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  fonts:
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/nunito/Nunito-Variable.ttf
+
   assets:
     - lib/ui/graphics/activities_panorama.png
     - lib/ui/graphics/activity_question_mark_angled.png

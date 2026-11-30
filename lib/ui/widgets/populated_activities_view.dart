@@ -14,6 +14,8 @@ import 'package:tenk/screens/activities/widgets/activities_session_timer.dart';
 import 'package:tenk/ui/widgets/activity_panorama_layout.dart';
 import 'package:tenk/ui/widgets/translucent_panel.dart';
 
+final _cyrillicNamePattern = RegExp(r'[\u0400-\u052F]');
+
 typedef ActivityFinishBuilder =
     Widget Function(BuildContext context, FirstActivity activity);
 
@@ -223,6 +225,7 @@ class _PopulatedActivitiesViewState extends State<PopulatedActivitiesView> {
     bool compact,
   ) {
     final activity = widget.activities[index];
+    final hasCyrillicName = _cyrillicNamePattern.hasMatch(activity.name);
     final horizontalPadding = constraints.maxWidth < 360 ? 20.0 : 28.0;
     final verticalPadding = compact ? 8.0 : 10.0;
     return ExcludeSemantics(
@@ -294,13 +297,10 @@ class _PopulatedActivitiesViewState extends State<PopulatedActivitiesView> {
                                 activity.name,
                                 key: ValueKey(activity.name),
                                 textAlign: TextAlign.center,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  color: appInkColor,
-                                  fontSize: compact ? 23 : 27,
-                                  fontWeight: FontWeight.w800,
-                                  letterSpacing: 1.4,
+                                softWrap: true,
+                                style: appActivityTitleTextStyle(
+                                  hasCyrillic: hasCyrillicName,
+                                  compact: compact,
                                 ),
                               ),
                             ),

@@ -1,5 +1,16 @@
 # Backlog verification
 
+## Activity title typography
+
+Task: `#85` — Согласовать шрифт и вёрстку заголовка активности.
+
+Branch: `task/85-russian-activity-semibold`.
+
+| Scenario / acceptance criterion | Preconditions and test data | Steps / command | Expected result | Actual result |
+| --- | --- | --- | --- | --- |
+| #85 — Cyrillic and Latin activity titles use Nunito with their agreed weights | Populated Activities with `Гитара` and `Guitar` as activity names | `flutter test test/home_practice_flow_test.dart` | Cyrillic title uses Nunito weight 600; Latin title uses Nunito weight 800 | PASS — all 14 tests in the file passed (2026-11-30) |
+| #85 — Long titles remain readable on a narrow screen with enlarged text | Populated Activities, 320 × 640 viewport, text scale 1.8, long Cyrillic activity name | `flutter test test/home_practice_flow_test.dart` | The complete title wraps across lines, has no line limit or ellipsis, and causes no layout exception | PASS — responsive title widget test passed in the 14-test file (2026-11-30) |
+
 ## Goal milestone landmarks
 
 Task: `#62` — Подготовить отдельные landmark-иллюстрации для ступеней целей.
